@@ -26,6 +26,11 @@ nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 0;border-block:1px sol
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 nav a:hover{text-decoration:underline}
 footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;background:#111;color:#fff;font:600 17px "Source Sans 3",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#333}.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.box{margin:24px 0;padding:20px;border:1px solid var(--line);border-radius:10px}
+.box p{margin:0 0 14px}
+code.url{display:block;word-break:break-all;padding:12px;border-radius:6px;background:light-dark(#f3f3f3,#1d1d1d);font-size:14px}
 </style>
 </head>
 <body>
@@ -42,6 +47,20 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);color:v
     <li>It only posts to accounts the owner has linked and approved in YouTube and TikTok themselves.</li>
   </ul>
   <p>Read the <a href="terms.html">Terms of Service</a> and the <a href="privacy.html">Privacy Policy</a>.</p>
+  <h2 id="connect">Connect your TikTok account</h2>
+  <div class="box">
+    <p>The owner links their TikTok account once. TikTok asks for permission to read basic profile info and to upload videos as drafts to the TikTok inbox.</p>
+    <a class="btn" id="connect-btn" href="#">Connect TikTok</a>
+  </div>
+  <script>
+  document.getElementById("connect-btn").addEventListener("click",function(e){
+    e.preventDefault();
+    var a=new Uint8Array(12);crypto.getRandomValues(a);
+    var state="site_"+Array.from(a,function(b){return b.toString(16).padStart(2,"0")}).join("");
+    var q=new URLSearchParams({client_key:"sbaw7pjqocv2ykm1ur",scope:"user.info.basic,video.upload",response_type:"code",redirect_uri:"https://arminvanputten-sys.github.io/callback.html",state:state});
+    location.href="https://www.tiktok.com/v2/auth/authorize/?"+q;
+  });
+  </script>
   <h2 id="contact">Contact</h2>
   <p>Questions about these terms or this policy: <a href="mailto:storyshorts2804@gmail.com">storyshorts2804@gmail.com</a>.</p>
 
